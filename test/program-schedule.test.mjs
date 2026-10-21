@@ -26,22 +26,22 @@ function programById(id) {
   return program;
 }
 
-test("fall training schedule uses the current Monday-Thursday City Arena offer", () => {
+test("training schedule includes the next Mini Soccer courses and current City Arena offer", () => {
   const miniSoccer = programById("mini-soccer");
   assert.deepEqual(miniSoccer.schedule, [
     {
       day: "Monday",
       time: "10:30-11:15 AM",
       location: "City Arena, Pembroke",
-      dateRange: "September 21–November 9, 2026",
-      bookingUrl: "https://bookings.theathletelab.net/service-page/mini-soccer-monday-ages-3-5",
+      dateRange: "November 23, 2026–January 11, 2027",
+      bookingUrl: "https://bookings.theathletelab.net/service-page/mini-soccer-monday-ages-3-5-session-2",
     },
     {
       day: "Wednesday",
       time: "10:30-11:15 AM",
       location: "City Arena, Pembroke",
-      dateRange: "September 23–November 11, 2026",
-      bookingUrl: "https://bookings.theathletelab.net/service-page/mini-soccer-wednesday-ages-3-5",
+      dateRange: "November 25, 2026–January 13, 2027",
+      bookingUrl: "https://bookings.theathletelab.net/service-page/mini-soccer-wednesday-ages-3-5-session-2",
     },
   ]);
   assert.equal(miniSoccer.primaryCtaUrl, miniSoccer.schedule[0].bookingUrl);

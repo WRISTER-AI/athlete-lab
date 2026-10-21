@@ -1,5 +1,24 @@
 # The Athlete Lab maintenance
 
+## Mini Soccer Session 2 and late enrollment (2026-10-21)
+
+Owner-authorized next session: ages 3–5, City Arena, 10:30–11:15 AM, $140 for eight weekly classes with no skipped dates. Mondays run November 23, 2026–January 11, 2027; Wednesdays run November 25, 2026–January 13, 2027. The existing $25 Mini Soccer drop-in service is retained.
+
+New Wix courses were created separately so existing registrations and history remain intact:
+
+| Day | Service ID | Public path on bookings.theathletelab.net |
+| --- | --- | --- |
+| Monday | `d27a0921-d427-4554-ac02-11c5f09cdfeb` | `/service-page/mini-soccer-monday-ages-3-5-session-2` |
+| Wednesday | `4968c6ac-9790-4b9c-b886-002e308c34e6` | `/service-page/mini-soccer-wednesday-ages-3-5-session-2` |
+
+Both courses show eight sessions and $140 online checkout; the booking forms were inspected without entering customer details or placing orders. The old September course listings were hidden using the site/app visibility checkbox, not deleted. Their schedules and bookings were retained. Existing Monday/Wednesday contact-label automations were published with both the old and new matching service IDs, preserving the established labels and actions. No test booking, invoice, payment, or customer email was sent.
+
+Late enrollment is by owner-confirmed Wix invoice, at $17.50 times the number of remaining classes on the selected day. Wix's standard fixed-price course checkout does not automatically prorate. Parents are told to text Francis at 617-888-9854 with their preferred day and first class date before paying. The homepage includes an SMS request link; the full schedule and both Wix course descriptions explain the option. A single drop-in remains $25. When handling a real request, confirm dates and capacity, send the invoice only with authorization, and add the participant to the appropriate course once arranged; an invoice alone is not a booking.
+
+The homepage, footer, full schedule, and schedule metadata now advertise the new courses. Other programs, prices, coach content, images, and review features are unchanged. TypeScript, targeted ESLint, all nine existing tests, diff check, and the local production build passed. Desktop and 390px mobile program layouts were inspected. Preview screenshots are in `../outputs/Mini-Soccer-Session-2-Desktop-Preview-2026-10-21.png` and `Mini-Soccer-Session-2-Mobile-Preview-2026-10-21.png`.
+
+Deployment verification and final drop-in schedule status are recorded below after completion. The existing Vercel project remains `prj_ZcMFCmpNOW5ZShmXixnQLuJiuos8` in team `team_Wnfukra5nz4jVP1A84SBNx0a`; Git integration was still disconnected (`link: null`) when checked. Previous production for rollback: `dpl_7AdxGeg95f5oiSHL4b8uWbP3mFXo`, https://athlete-oeezs7y6w-the-athlete-lab.vercel.app. A frontend rollback does not undo Wix changes; preserve any new customer bookings before changing service visibility or schedules.
+
 ## Spaces all-sports messaging (2026-10-17)
 
 Updated the existing Spaces by Wix app on site `9cc93184-95fb-492d-9187-1d4ce30db037`. The first Home content box is now **Training for every sport**, with **Speed. Strength. Agility. For every sport.**, examples spanning basketball, football, hockey, lacrosse, baseball, softball and soccer, the ages for Intro to Speed & Agility (5–8) and Youth Sports Performance (9–18), and Francis Mulkern's Merrimack College experience. It identifies Mini Soccer as a separate introduction for ages 3–5. Publish was clicked and the complete title/body persisted after reloading the editor. The app's Services screen still lists the existing program categories and booking cards. The physical Spaces phone app has not been inspected. Screenshot: `../outputs/Spaces-All-Sports-Home-2026-10-17.png`.

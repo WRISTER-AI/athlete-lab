@@ -684,7 +684,7 @@ function Hero({ onNavigate }: { onNavigate: (id: string) => void }) {
               }}
             >
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 10px #22c55e" }} />
-              Now enrolling for Fall 2026
+              Now enrolling
             </motion.div>
 
             <motion.h1
@@ -947,6 +947,12 @@ function ProgramCard({ program }: { program: Program }) {
       </div>
       <div className={programStyles.schedule}>
         <p><Calendar size={15} /><span>{days}</span></p>
+        {program.schedule.filter((session) => session.dateRange).map((session) => (
+          <p key={session.day + session.dateRange}>
+            <Calendar size={15} />
+            <span><strong>{session.day}s:</strong> {session.dateRange}</span>
+          </p>
+        ))}
         <p>
           <Clock size={15} />
           <span>
@@ -962,6 +968,7 @@ function ProgramCard({ program }: { program: Program }) {
           {program.priceSub && <span>{program.priceSub}</span>}
         </div>
         {program.priceAlt ? <p>or {program.priceAlt}</p> : <p>{program.priceNote}</p>}
+        {program.id === "mini-soccer" && <p>{program.priceNote}</p>}
       </div>
       <div className={programStyles.actions}>
         <Button
@@ -972,7 +979,7 @@ function ProgramCard({ program }: { program: Program }) {
           {program.primaryCtaLabel || `Book ${program.name}`}
         </Button>
         {secondaryLinks.map((link) => (
-          <a key={link.href + link.label} href={link.href} target="_blank" rel="noopener noreferrer" className={programStyles.secondary}>
+          <a key={link.href + link.label} href={link.href} target={link.href.startsWith("sms:") ? undefined : "_blank"} rel="noopener noreferrer" className={programStyles.secondary}>
             {link.label}
           </a>
         ))}
@@ -1749,7 +1756,9 @@ function Footer() {
               <br />
               Mon &amp; Wed Mini Soccer: 10:30-11:15am
               <br />
-              Mini Soccer fall sessions: Sept 21–Nov 11
+              Mini Soccer Mondays: Nov 23, 2026–Jan 11, 2027
+              <br />
+              Mini Soccer Wednesdays: Nov 25, 2026–Jan 13, 2027
             </div>
           </div>
 

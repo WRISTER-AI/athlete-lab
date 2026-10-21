@@ -107,6 +107,10 @@ export default function FullSchedulePage() {
           <p style={{ fontSize: 16, color: brand.muted, marginTop: 12 }}>
             Tap any class to book directly.
           </p>
+          <p style={{ fontSize: 14, color: brand.mutedLight, lineHeight: 1.6, marginTop: 16 }}>
+            Mini Soccer: $140 for eight weeks or $25 per drop-in, including remaining current-session dates.
+            {" "}Joining late? <Link href="/#programs" style={{ color: brand.red }}>Request a prorated invoice</Link> at $17.50 per remaining class before paying.
+          </p>
         </div>
 
         <div
