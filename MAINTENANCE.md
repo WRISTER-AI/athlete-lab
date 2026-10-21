@@ -1,5 +1,23 @@
 # The Athlete Lab maintenance
 
+## Booking-page cleanup and first-visit information (2026-10-21)
+
+Owner approved the recommended cleanup. Published the existing Wix site with these changes:
+
+- Shared footer: Youth Sports Performance now says `Mon–Thu: 5–6pm or 6–7pm`.
+- FAQs: current three age groups, all-sports positioning, $25 drop-ins, the $100 shared five-session pack, $140 eight-week Mini Soccer, and owner-confirmed late enrollment at $17.50 per remaining class. Removed the obsolete monthly-membership and adult-training answers.
+- First-visit FAQ: City Arena, 708 Washington Street, Pembroke, MA 02359; comfortable athletic clothes, water, and Francis's existing phone number. Address source: https://www.city-arena.com/page/show/6577627-directions. Entrance/field directions for Mini Soccer, footwear, and parent-stay policy still need the owner's answer; no policy was invented.
+- Book Today: removed five duplicate freestanding Mini Soccer paragraphs. All service cards, booking buttons, videos, prices and schedules were retained.
+- Booking Calendar: changed the secondary text color from dark red (`#C21917`) to white. Primary text was already white. Public calendar labels and service details were visually checked after publication.
+
+The Next.js homepage adds the same verified first-visit information, a Google Maps directions link, and the Wix FAQ link beside each program's booking buttons. Source commit `bb5b1d3195a5bce784134bc284e7f4fb34fb6ec1` was saved locally. Targeted ESLint, all nine existing tests, diff check and the local production build including TypeScript passed. Desktop and 390px phone layouts were inspected without horizontal overflow. Deployment `dpl_EmSM5keM2xuZgmWdh7EF4Zk7GoHs`, https://athlete-nld9kygj5-the-athlete-lab.vercel.app, is READY production with the matching commit and both public domains assigned. Live homepage, Wix FAQs, service list and booking calendar were inspected. Proof: `../outputs/First-Visit-Homepage-Live-2026-10-21.png`, `Booking-FAQ-Cleanup-Live-2026-10-21.png`, and `Booking-Calendar-Contrast-Live-2026-10-21.png`.
+
+Updated the existing Wix **Send clients an email confirmation when they book** app automation. Original app rule was `f732bd7a-985b-4949-9420-9f62ccfad2ac`; Wix's editable customization is `6d423619-dbfa-4c55-bb60-7b7b39f548c1`, email template `0eaede15-0808-4d82-a284-3468989d01a6`. Added one unconditional first-visit text block after the greeting, with water/clothes, the address conditional in wording ("For classes at City Arena"), a reminder to check the booking's location, the FAQ link, and Francis's phone. Existing dynamic booking/payment details, trigger, conditions, calendar attachment and recipient settings were preserved. Wix required sender setup to edit: saved **The Athlete Lab** with reply-to **theathletelab@yahoo.com**, replacing the default no-reply sender for this confirmation. Wix accepted the address without a verification challenge. Desktop/mobile email previews were checked, then Apply and Publish Changes produced **Changes published**. No test email, customer campaign, real booking or payment was sent; post-change inbox delivery has not been tested.
+
+GitHub sync remains blocked by certificate validation (`CERT_NOT_YET_VALID`), reconfirmed by the sync script and a standard validated HTTPS request. No certificate bypass or OS-clock change was made. This work is saved locally and deployed, **not verified as pushed to GitHub**. The existing Vercel Git integration remains disconnected. Frontend rollback target: `dpl_DS2oDvjXuKYEWYQUrBSnUSsFPjnh`, https://athlete-2kc5m8tg7-the-athlete-lab.vercel.app. A frontend rollback does not undo Wix edits. For Wix, use Site History to restore the preceding published version only after checking for subsequent edits; edit the confirmation template separately to remove the new text block if required.
+
+Separate follow-up: the main site's existing locations footer still lists Riverside alongside City Arena, and the Wix booking homepage has older general copy. Those were outside the specific approved edits and were not silently rewritten.
+
 ## Mini Soccer Session 2 and late enrollment (2026-10-21)
 
 Owner-authorized next session: ages 3–5, City Arena, 10:30–11:15 AM, $140 for eight weekly classes with no skipped dates. Mondays run November 23, 2026–January 11, 2027; Wednesdays run November 25, 2026–January 13, 2027. The existing $25 Mini Soccer drop-in service is retained.
