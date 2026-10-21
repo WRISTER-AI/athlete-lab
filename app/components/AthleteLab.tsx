@@ -984,6 +984,15 @@ function ProgramCard({ program }: { program: Program }) {
           </a>
         ))}
       </div>
+      <div className={programStyles.firstVisit}>
+        <p><strong>First visit?</strong> Bring water and comfortable athletic clothes.</p>
+        <p>City Arena · 708 Washington Street, Pembroke, MA 02359</p>
+        <p>
+          <a href="https://www.google.com/maps/search/?api=1&query=City+Arena+708+Washington+Street+Pembroke+MA+02359" target="_blank" rel="noopener noreferrer">Get directions</a>
+          {" · "}
+          <a href="https://bookings.theathletelab.net/faqs" target="_blank" rel="noopener noreferrer">First-visit FAQs</a>
+        </p>
+      </div>
       <details className={programStyles.details}>
         <summary>Program details &amp; full schedule <ChevronDown size={17} /></summary>
         <p className={programStyles.description}>{program.description}</p>

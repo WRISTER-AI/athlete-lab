@@ -42,6 +42,12 @@
 .actions { display: grid; gap: 8px; min-height: 142px; align-content: start; }
 .secondary { display: block; padding: 10px 8px; border: 1px solid #ffffff25; border-radius: 5px; text-align: center; font-size: 12px; font-weight: 600; text-decoration: none; line-height: 1.5; }
 .secondary:hover { background: #ffffff0c; }
+.firstVisit { margin-top: 16px; font-size: 12px; line-height: 1.65; color: #d4d4d8; }
+.firstVisit p + p { margin-top: 6px; }
+.firstVisit strong { color: #f4f4f5; }
+.firstVisit a { text-decoration: underline; text-underline-offset: 3px; }
+.firstVisit a:hover { color: #fff; }
+.firstVisit a:focus-visible { outline: 2px solid var(--program-color); outline-offset: 4px; }
 .details { margin-top: 14px; padding-top: 16px; border-top: 1px solid #ffffff16; }
 .details summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; padding: 6px 0; }
 .details summary::-webkit-details-marker { display: none; }
