@@ -2,6 +2,8 @@
 
 ## Search visibility improvements (2026-11-18; preview, not production)
 
+Saved source commit: `aef9829`. Final READY preview: https://athlete-jux353biu-the-athlete-lab.vercel.app (`dpl_71di7cbkk15VDg9YEyxd3s8VxFJ7`, target preview). Start with `/programs/mini-soccer`, `/programs/intro-speed-agility` or `/programs/youth-sports-performance`. No production deployment was made for this work.
+
 Added `/programs/mini-soccer`, `/programs/intro-speed-agility`, and `/programs/youth-sports-performance`. Copy and approved media are in `app/lib/program-pages.ts`; the shared page and responsive styles are in `app/programs/[slug]/`. Prices, schedules, ages and booking destinations still come from the unchanged `app/lib/data.ts`. Mini Soccer and Intro use the existing class videos with local poster images; Youth uses the saved strength-class photograph. The older remote Mini/Intro image URLs returned 403 during verification, so the new pages do not depend on them. Existing homepage media was not changed.
 
 Homepage cards and footer link to the new pages. The footer now identifies City Arena as the class location and removes the obsolete Riverside reference. `app/lib/seo.ts`, `StructuredData.tsx`, `app/sitemap.ts` and `app/robots.ts` supply canonical metadata, social previews, Organization/Service/Breadcrumb structured data and a five-page sitemap. City Arena is described as a rented class location, not an owned storefront. The review form is excluded from indexing and the sitemap. `/soccer` on the main domain redirects permanently to `/#programs`; existing Wix booking redirects remain intact.
