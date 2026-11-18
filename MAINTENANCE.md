@@ -1,5 +1,17 @@
 # The Athlete Lab maintenance
 
+## Security updates and validation (2026-11-18; preview only)
+
+Updated `next` and `eslint-config-next` from 16.2.3 to 16.4.6 and applied compatible dependency security updates in `package-lock.json`. React remains 19.2.4. No program content, schedules, prices, booking destinations, review behavior, Wix data or domains changed in this repair.
+
+The production dependency audit (`npm audit --omit=dev`) reports **zero known vulnerabilities**. The full audit still reports 14 high-severity dependency entries, all tracing to one development-only `picomatch` advisory, [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf). The advisory lists no patched release as of this check. `npm ls picomatch --omit=dev` is empty. Do not describe the full audit as clean, downgrade the Next.js lint configuration just to hide the warning, or add an unreviewed package override. These tools process repository-controlled file patterns during development; do not expose them to user-supplied patterns. Reports: `../outputs/SEO-production-audit-after-2026-11-18.json` and `../outputs/SEO-full-audit-after-2026-11-18.json`.
+
+Full ESLint, all nine existing tests and TypeScript passed. Windows Turbopack compilation/type-checking succeeded, but prerendering repeatedly hit `EPERM` creating a generated schedule segment directory, including after clearing `.next`. The supported `next build --webpack` completed successfully. Use **`npm run build:windows`** for local Windows production builds; keep `npm run build` for Vercel, where the normal Turbopack production-mode build passed on 16.4.6. If `npm` is not on this machine's PATH, use `node ../work/package/bin/npm-cli.js run build:windows` from this checkout. No certificate checks, sandbox settings or operating-system protections were disabled.
+
+READY patched preview: https://athlete-gawzwmmyw-the-athlete-lab.vercel.app (`dpl_Ak27TMzqAihiuF72zDyyDYm8vgmd`, target preview). All three program layouts and the homepage program links were inspected at an actual 390px viewport without horizontal overflow, resolving the earlier mobile-check blocker. Phone screenshots include `../outputs/SEO-Mini-Phone-2026-11-18.jpg`, `SEO-Intro-Phone-2026-11-18.jpg` and `Security-Update-Phone-2026-11-18.jpg`.
+
+GitHub access is restored using the existing authenticated CLI. GitHub identifies the account as `theathletelab` with write access to `WRISTER-AI/athlete-lab`; that is the only matching repository returned for this account, so the verified existing origin was retained. Fetch succeeded and confirmed the remote master is an ancestor of the local work. Vercel's Git settings explicitly report that the project is not connected to a repository; this repair does not enable automatic production deployment. Use the existing authenticated manual deployment workflow when the owner requests publication. Google/Bing website verification remains pending publication of the prepared meta tags. The live website has not received these security or SEO changes yet.
+
 ## Search visibility improvements (2026-11-18; preview, not production)
 
 Saved source commit: `aef9829`. Final READY preview: https://athlete-jux353biu-the-athlete-lab.vercel.app (`dpl_71di7cbkk15VDg9YEyxd3s8VxFJ7`, target preview). Start with `/programs/mini-soccer`, `/programs/intro-speed-agility` or `/programs/youth-sports-performance`. No production deployment was made for this work.
