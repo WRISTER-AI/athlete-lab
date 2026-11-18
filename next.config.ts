@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Wix still generates some booking links on the main website's domain.
     // Keep their paths and query parameters when sending visitors to Wix.
-    return [
+    const bookingRedirects = [
       "/book-now",
       "/booking-calendar/:path*",
       "/service-page/:path*",
@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       destination: `https://bookings.theathletelab.net${path}`,
       permanent: false,
     }));
+    return [
+      { source: "/soccer", destination: "/#programs", permanent: true },
+      ...bookingRedirects,
+    ];
   },
 };
 

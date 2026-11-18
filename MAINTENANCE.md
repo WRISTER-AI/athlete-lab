@@ -1,5 +1,25 @@
 # The Athlete Lab maintenance
 
+## Search visibility improvements (2026-11-18; preview, not production)
+
+Added `/programs/mini-soccer`, `/programs/intro-speed-agility`, and `/programs/youth-sports-performance`. Copy and approved media are in `app/lib/program-pages.ts`; the shared page and responsive styles are in `app/programs/[slug]/`. Prices, schedules, ages and booking destinations still come from the unchanged `app/lib/data.ts`. Mini Soccer and Intro use the existing class videos with local poster images; Youth uses the saved strength-class photograph. The older remote Mini/Intro image URLs returned 403 during verification, so the new pages do not depend on them. Existing homepage media was not changed.
+
+Homepage cards and footer link to the new pages. The footer now identifies City Arena as the class location and removes the obsolete Riverside reference. `app/lib/seo.ts`, `StructuredData.tsx`, `app/sitemap.ts` and `app/robots.ts` supply canonical metadata, social previews, Organization/Service/Breadcrumb structured data and a five-page sitemap. City Arena is described as a rented class location, not an owned storefront. The review form is excluded from indexing and the sitemap. `/soccer` on the main domain redirects permanently to `/#programs`; existing Wix booking redirects remain intact.
+
+Google Search Console and Bing Webmaster Tools sign-ins succeeded. Both URL-prefix properties for `https://www.theathletelab.net/` are **unverified**: their public verification meta tags are prepared in `app/layout.tsx`, but must reach production before verification. After an authorized deployment, verify both properties and submit `https://www.theathletelab.net/sitemap.xml`; then inspect/request indexing of the homepage and three program URLs. Account sign-in is not proof of website verification, indexing or ranking.
+
+Vercel Web Analytics was enabled on the existing project's included Hobby tier. `WebsiteAnalytics.tsx` mounts only when `VERCEL_ENV=production`, strips URL parameters/fragments and excludes API/review-form paths. No customer form content is tracked. It is not live or verified collecting data yet. The current plan does not include custom booking-click events; those remain unconfigured. No paid upgrade or advertising was purchased. Current plan documentation: https://vercel.com/docs/analytics/limits-and-pricing.
+
+Wix change already published: disabled search indexing only for `https://bookings.theathletelab.net/soccer`, whose visible content contains obsolete schedules/prices. Confirmed the public page emits `noindex`; search removal depends on recrawling. The page itself remains accessible and its content was not rewritten. Booking services, registrations, calendars, pricing and history were not changed.
+
+The owner confirmed City Arena is rented class space without permanent Athlete Lab signage. No Google Maps, Bing Places or Apple Maps business listing was created. A truthful eligible location/service-area arrangement must be confirmed before proceeding; do not use the facility as an owned storefront or invent a home address.
+
+Validation: all nine existing tests, full ESLint, TypeScript and local/Vercel production-mode builds passed. Built output checks confirmed five canonical pages, one H1 each, valid JSON-LD, both verification tags, sitemap and the legacy redirect. All five distinct Wix booking destinations returned HTTP 200 with the expected service titles; no booking/payment was submitted. Desktop preview pages and loaded media were inspected. A 390px viewport request did not take effect (actual width stayed 764px); phone visual verification is still pending. The browser blocked a data-URL test harness, so no alternate route around that restriction was used. Direct unauthenticated preview requests reached Vercel sign-in; local HTTP was unreachable in this environment, so those checks are not claimed. Results: `../outputs/SEO-preview-checks-2026-11-18.json`.
+
+Separate maintenance issue: the dependency audit reports vulnerabilities in the existing Next.js 16.2.3 dependency tree, including critical advisories. No forced audit fix or framework upgrade was performed within this SEO work. Review and update dependencies before the next production release. Audit: `../outputs/SEO-dependency-audit-2026-11-18.json`.
+
+Git remote remains `https://github.com/WRISTER-AI/athlete-lab.git`; do not assume a transfer destination without verifying access. Vercel still reports the GitHub connection missing. This work is saved locally and preview-deployed, not verified pushed to GitHub. Existing project: `athlete-lab`, `prj_ZcMFCmpNOW5ZShmXixnQLuJiuos8`, team `team_Wnfukra5nz4jVP1A84SBNx0a`. Before publishing, review the preview, record the current production deployment as the rollback target, verify the correct Git destination, and deploy only to this existing project. A Vercel rollback does not undo the Wix noindex setting; that can be reversed by re-enabling indexing for the one Wix page and publishing.
+
 ## Booking-page cleanup and first-visit information (2026-10-21)
 
 Owner approved the recommended cleanup. Published the existing Wix site with these changes:

@@ -12,6 +12,7 @@ import { brand, assets, promo, programs, coaches } from "../lib/data";
 import type { Program } from "../lib/data";
 import Testimonials from "./Testimonials";
 import programStyles from "./Programs.module.css";
+import { programPath } from "../lib/program-pages";
 
 // Data imported from ../lib/data
 
@@ -933,6 +934,7 @@ function ProgramCard({ program }: { program: Program }) {
         </span>
       </div>
       <h3 id={`program-${program.id}-title`} className={programStyles.title}>{program.name}</h3>
+      <Link href={programPath(program.id)} className={programStyles.learnMore}>Explore {program.name} <ArrowRight size={15} /></Link>
       <p className={programStyles.tagline}>{program.tagline}</p>
       <div className={programStyles.media}>
         {program.video ? (
@@ -1686,7 +1688,7 @@ function Footer() {
             {programs.map((p) => (
               <a
                 key={p.id}
-                href={p.bookingUrl}
+                href={programPath(p.id)}
                 style={{
                   display: "block",
                   fontSize: 14,
@@ -1846,11 +1848,10 @@ function Footer() {
               gap: 6,
             }}
           >
-            <MapPin size={13} /> LOCATIONS:
+            <MapPin size={13} /> LOCATION:
           </div>
           {[
-            "City Arena Field 4, Pembroke",
-            "Riverside Sports Complex, Pembroke",
+            "City Arena · 708 Washington Street, Pembroke, MA 02359",
           ].map((loc) => (
             <span key={loc} style={{ fontSize: 13, color: brand.mutedLight }}>
               {loc}
@@ -1870,7 +1871,7 @@ function Footer() {
           <div style={{ fontSize: 12, color: brand.muted }}>
             © 2026 The Athlete Lab. All rights reserved.
           </div>
-          <div style={{ fontSize: 12, color: brand.muted }}>Pembroke &amp; Hanover, Massachusetts</div>
+          <div style={{ fontSize: 12, color: brand.muted }}>Pembroke, Massachusetts · Serving South Shore families</div>
         </div>
       </div>
 

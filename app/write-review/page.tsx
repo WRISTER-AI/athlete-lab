@@ -5,7 +5,7 @@ import ReviewForm from "./ReviewForm";
 import styles from "./ReviewForm.module.css";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Write a review | The Athlete Lab", description: "Share your experience at The Athlete Lab." };
+export const metadata: Metadata = { title: "Write a review | The Athlete Lab", description: "Share your experience at The Athlete Lab.", alternates: { canonical: "/write-review" }, robots: { index: false, follow: true } };
 
 export default function WriteReview() {
   const configured = reviewsConfigured();

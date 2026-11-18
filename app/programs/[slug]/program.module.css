@@ -1,0 +1,70 @@
+.page { background: #050505; color: #f4f4f5; }
+.page a:focus-visible, .page summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.skip { position: absolute; top: -100px; left: 20px; z-index: 20; background: #fff; color: #050505; padding: 14px; }
+.skip:focus { top: 12px; }
+.header, .footer { max-width: 1240px; margin: auto; padding: 26px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid #ffffff20; }
+.brand { text-decoration: none; font-family: var(--font-outfit), sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -.04em; white-space: nowrap; }
+.brand span { color: #f93a3a; }
+.header nav { display: flex; gap: 26px; font-size: 13px; }
+.header nav a { text-decoration: none; color: #d4d4d8; }
+.page main { max-width: 1240px; padding: 0 28px; margin: auto; }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; padding: 26px 0; color: #a1a1aa; font-size: 12px; }
+.breadcrumb a { color: #d4d4d8; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 54px; padding: 24px 0 74px; }
+.eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px; }
+.eyebrow span { margin: 0 7px; }
+.hero h1 { font-family: var(--font-outfit), sans-serif; font-size: clamp(40px, 4.5vw, 64px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
+.hero h1 span { display: block; color: #a1a1aa; font-size: 20px; letter-spacing: -.01em; margin-top: 18px; }
+.headline { font-size: 23px; font-weight: 750; line-height: 1.35; margin: 26px 0 14px; }
+.intro { color: #d4d4d8; font-size: 16px; line-height: 1.8; margin-bottom: 26px; }
+.primary { display: inline-flex; justify-content: center; align-items: center; gap: 12px; padding: 17px 22px; min-height: 52px; background: var(--accent); color: #050505; font-weight: 800; font-size: 14px; text-decoration: none; border-radius: 7px; text-align: center; }
+.primary:hover { filter: brightness(1.12); }
+.location { display: flex; align-items: center; gap: 7px; color: #a1a1aa; font-size: 12px; margin-top: 20px; }
+.heroMedia { position: relative; border-radius: 20px; overflow: hidden; background: #151515; border: 1px solid #ffffff25; aspect-ratio: 1 / 1.08; }
+.heroMedia img { width: 100%; height: 100%; object-fit: cover; }
+.heroMedia:has(video) { aspect-ratio: auto; }
+.heroMedia video { display: block; width: 100%; aspect-ratio: 3 / 4; max-height: 550px; background: #080808; object-fit: contain; }
+.videoLabel { padding: 20px 24px; font-size: 14px; font-weight: 650; }
+.imageLabel { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, #000e); padding: 70px 24px 24px; font-weight: 700; font-size: 16px; }
+.section { padding: 64px 0; border-top: 1px solid #ffffff20; scroll-margin-top: 20px; }
+.section h2 { font-family: var(--font-outfit), sans-serif; font-weight: 800; font-size: clamp(29px, 3vw, 42px); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 22px; }
+.section h3 { font-size: 20px; line-height: 1.3; margin-bottom: 14px; }
+.section p:not(.eyebrow):not(.price):not(.priceAlt):not(.small) { font-size: 15px; line-height: 1.8; color: #d4d4d8; margin-bottom: 18px; }
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+.benefits article { padding: 28px; border: 1px solid #ffffff1c; border-radius: 14px; background: linear-gradient(130deg, #1c1c1c, #0b0b0b); }
+.number { display: block; color: var(--accent); font-size: 14px; font-weight: 800; margin-bottom: 24px; }
+.booking { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+.price { margin: 24px 0 5px; color: #d4d4d8; font-size: 16px; }
+.price strong { color: #fff; font-size: 48px; letter-spacing: -.04em; }
+.priceAlt { color: var(--accent); margin-bottom: 20px; font-weight: 700; }
+.actions { display: grid; gap: 10px; margin: 24px 0 16px; }
+.secondary { display: block; border: 1px solid #ffffff35; padding: 14px; border-radius: 7px; text-align: center; text-decoration: none; font-size: 13px; font-weight: 650; }
+.secondary:hover { background: #ffffff0d; }
+.small { color: #a1a1aa; font-size: 12px; line-height: 1.8; margin-top: 16px; }
+.small a { text-underline-offset: 3px; }
+.sessions { padding: 28px; background: #121212; border: 1px solid #ffffff25; border-radius: 16px; align-self: start; }
+.sessions article { padding: 16px 0; border-bottom: 1px solid #ffffff20; margin-bottom: 20px; }
+.time { display: block; color: var(--accent); font-size: 26px; margin: 12px 0; }
+.choose { font-weight: 700; }
+.textLink { display: inline-flex; align-items: center; gap: 8px; text-underline-offset: 5px; font-size: 14px; line-height: 1.7; }
+.coach { display: grid; grid-template-columns: .7fr 1fr; gap: 52px; align-items: center; }
+.coach img { width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 14px; }
+.visit { display: grid; grid-template-columns: .8fr 1fr; gap: 70px; }
+.faq { padding: 20px 0; border-bottom: 1px solid #ffffff25; }
+.faq summary { cursor: pointer; font-weight: 650; font-size: 15px; line-height: 1.5; }
+.faq p { margin-top: 16px; }
+.related { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.related a { display: flex; align-items: center; gap: 16px; padding: 24px; border: 1px solid #ffffff30; border-radius: 12px; text-decoration: none; }
+.related a > svg { flex-shrink: 0; color: var(--accent); }
+.related span { flex: 1; }
+.related small { display: block; font-size: 12px; color: #a1a1aa; margin-top: 8px; }
+.footer { border-bottom: none; border-top: 1px solid #ffffff20; font-size: 12px; color: #a1a1aa; flex-wrap: wrap; padding-top: 30px; padding-bottom: 30px; }
+@media (max-width: 850px) { .hero { gap: 28px; } .benefits { gap: 12px; } .benefits article { padding: 20px; } .booking, .visit { gap: 32px; } }
+@media (max-width: 650px) {
+  .header { padding: 20px; flex-wrap: wrap; gap: 18px; } .brand { font-size: 22px; } .header nav { gap: 22px; font-size: 12px; }
+  .page main { padding: 0 20px; } .hero, .benefits, .booking, .coach, .visit, .related { grid-template-columns: 1fr; }
+  .hero { padding: 12px 0 44px; gap: 30px; } .hero h1 { font-size: 44px; } .heroMedia { aspect-ratio: 1.2; }
+  .headline { font-size: 22px; } .section { padding: 42px 0; } .benefits { gap: 16px; } .number { margin-bottom: 16px; }
+  .booking, .visit, .coach { gap: 32px; } .sessions { padding: 22px; } .primary { width: 100%; } .related a { padding: 20px; }
+  .footer { padding: 24px 20px; gap: 16px; } .hero h1 span { font-size: 19px; } .location { line-height: 1.5; }
+}
