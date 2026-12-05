@@ -158,7 +158,7 @@ export const programs: Program[] = [
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility",
     primaryCtaLabel: "Book a Drop-In ($25)",
     secondaryLinks: [
-      { label: "View Training Packages", href: "https://bookings.theathletelab.net/pricing-plans/list" },
+      { label: "Buy the Shared 5-Pack ($100)", href: "/buy/shared-5-pack" },
       { label: "Book Using the Shared 5-Pack", href: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility" },
     ],
     color: "#3b82f6",
@@ -195,7 +195,7 @@ export const programs: Program[] = [
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",
     primaryCtaLabel: "Book Youth Sports Performance",
     secondaryLinks: [
-      { label: "View Training Packages", href: "https://bookings.theathletelab.net/pricing-plans/list" },
+      { label: "Buy the Shared 5-Pack ($100)", href: "/buy/shared-5-pack" },
       {
         label: "Book Using the Shared 5-Pack",
         href: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",

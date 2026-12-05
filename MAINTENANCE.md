@@ -1,5 +1,23 @@
 # The Athlete Lab maintenance
 
+## Direct package purchases (2026-12-05)
+
+Owner preference: never send purchase buttons or promotions to the outdated Wix training-plan listing. The Christmas offer has two separate buttons: **Buy 5 Sessions — $90** and **Buy 10 Sessions — $175**. Both existing sale plans are associated with Intro to Speed & Agility and Sports Performance Training Drop In. The standard shared five-pack remains $100 and has its own direct purchase link.
+
+`next.config.ts` maps these stable website URLs to Wix checkout templates. Each visit creates a fresh checkout for that visitor; never replace them with a checkout URL containing a reusable `checkoutId`.
+
+| Website path | Existing plan | Checkout template |
+| --- | --- | --- |
+| `/buy/christmas-5-sessions` | `6c0146ea-ff11-4352-a6cd-a25b507162a1` | `7e0a4116-d536-4af0-b754-1f17e353a482` |
+| `/buy/christmas-10-sessions` | `f5d986c9-85e5-4846-9c2d-d891ed550244` | `1bcf505e-b08e-4724-b84d-82ccd820eb04` |
+| `/buy/shared-5-pack` | `41106373-e3ad-402b-b917-f5127ae0df3f` | `88b024b4-6d68-4c25-8f65-df47d45a5c72` |
+
+The templates reference real Wix plan catalog items and their pricing variants, so Wix retains package fulfillment and scheduled pricing. They do not charge custom one-off items. Sale overrides remain $90/$175 through December 25 Eastern; ordinary prices remain $100/$200. The `/checkout` redirect forwards Wix-generated main-domain checkouts to the bookings subdomain with their query parameters intact. Without it, generated checkout links returned 404. Main-domain `/pricing-plans/list` now returns visitors to the current program section. Use ordinary anchors for purchase links, avoiding checkout creation by prefetching.
+
+Website changes are in `app/components/HolidayPromotions.tsx`, `app/lib/data.ts`, and `next.config.ts`. Spaces Home is being updated with the same two purchase buttons immediately beneath the sale flyer; its old plan-list action is removed. After December 25, remove the Spaces sale flyer and sale-labelled buttons; website sale content already hides automatically. These notes supersede the old link destinations in the historical entries below.
+
+Validation before publication: all nine tests, ESLint, TypeScript and the Windows production build passed. A Vercel preview was inspected at normal and 390px mobile widths; the two buttons fit without horizontal overflow. Individual Wix template checkouts showed the correct plans and one-time totals of $90/$175 after routing to the bookings domain. No customer data, order or payment was submitted. Production and Spaces publication verification will be recorded after release.
+
 ## Spaces registration checks and shortcuts (2026-12-05)
 
 The owner reported that some parents could not register for regular classes or Mini Soccer in Spaces. The precise error and affected phone flow are still unknown; do not describe the native-app issue as fully resolved.

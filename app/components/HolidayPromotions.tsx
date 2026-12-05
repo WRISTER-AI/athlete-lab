@@ -51,7 +51,8 @@ export default function HolidayPromotions({ saleActive }: { saleActive: boolean 
               <p className={styles.location}>City Arena · 708 Washington Street, Pembroke, MA</p>
               <p>Sale price is applied automatically at checkout.</p>
               <div className={styles.actions}>
-                <a href="https://bookings.theathletelab.net/pricing-plans/list">Shop Christmas Packages</a>
+                <a href="/buy/christmas-5-sessions">Buy 5 Sessions — $90</a>
+                <a href="/buy/christmas-10-sessions">Buy 10 Sessions — $175</a>
               </div>
             </div>
           </article>
