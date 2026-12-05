@@ -1,5 +1,15 @@
 # The Athlete Lab maintenance
 
+## Christmas offers (2026-12-05)
+
+The homepage holiday section is in `app/components/HolidayPromotions.tsx` and its CSS module. Original owner-supplied flyers are in `public/promotions/`. It presents the Christmas package sale and December 29 clinic together above the existing homepage. Package links are also available on the two older programs. Regular schedules, prices, Mini Soccer, reviews and coach content are unchanged.
+
+- Sale: five sessions for $90 (regular $100), ten for $175 (regular $200); new and existing members; sessions never expire. Website sale content hides after December 25 at midnight Eastern. The clinic promotion hides after December 29 at 1 PM Eastern. These client checks also run on focus and every minute; update the dates and `promo` together for future campaigns.
+- Clinic: December 29, 2026 at City Arena, 10–11 AM for ages 5–8, 11 AM–noon or noon–1 PM for ages 9–18. Free for new athletes; existing members must bring a new athlete. Registration required.
+- Wix already contained the matching public sale plans `6c0146ea-ff11-4352-a6cd-a25b507162a1` and `f5d986c9-85e5-4846-9c2d-d891ed550244`. Read-only verification confirmed one-time, non-expiring five/ten-session benefits linked to both older programs, with automatic $90/$175 overrides through December 25 Eastern. No duplicate plans were created.
+- Wix already contained clinic services `1f56fd39-e1b5-412f-bc46-e5451aa9ad29` (ages 5–8) and `675e0e32-75ee-4a61-9ff5-8c71f82d4a13` (ages 9–18). Read-only calendar verification confirmed all three December 29 times, City Arena, zero fee and available capacity. No bookings or payments were made.
+- Validation: Windows webpack production build, TypeScript, ESLint and all nine existing tests passed. The obsolete summer-promo test now checks the current holiday campaign. Live deployment and Spaces publishing verification are recorded separately when completed.
+
 ## Published SEO and security update (2026-11-18)
 
 The owner approved production publication. Source commit `a0322792c64d1b0b849f627ad8f3efb0a85dff76` was verified on local and GitHub `master` before deployment. Existing Vercel project `athlete-lab` produced READY production deployment **`dpl_D7GURwqYx98rdAJ328qAY2QyBQ3J`**, https://athlete-dufb4sb5k-the-athlete-lab.vercel.app. Vercel's normal Next.js 16.4.6 build and TypeScript checks succeeded. Both `www.theathletelab.net` and `theathletelab.net` are assigned to this deployment; the apex redirects to the canonical www site. No DNS, booking, billing or domain configuration was changed.

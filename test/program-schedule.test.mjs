@@ -88,12 +88,12 @@ test("removed public schedule slots and programs are not exposed", () => {
   assert.doesNotMatch(allProgramText, /High School|College/i);
 });
 
-test("expired summer promo is not active", () => {
-  assert.equal(promo.active, false);
-  assert.equal(promo.title, "Bring a friend free this week");
-  assert.equal(promo.ctaLabel, "Book Summer Training");
-  assert.equal(promo.ctaTarget, "programs");
-  assert.equal(promo.endsAt, "2026-07-05T23:59:59-04:00");
+test("holiday promotion replaces the expired summer offer", () => {
+  assert.equal(promo.active, true);
+  assert.equal(promo.title, "Holiday Training");
+  assert.equal(promo.ctaTarget, "holiday-training");
+  assert.equal(promo.endsAt, "2026-12-29T13:00:00-05:00");
+  assert.doesNotMatch(JSON.stringify(promo), /summer|this week/i);
 });
 
 test("public coach data only exposes Francis as the current coach contact", () => {

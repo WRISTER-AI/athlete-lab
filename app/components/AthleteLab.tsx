@@ -11,6 +11,7 @@ import {
 import { brand, assets, promo, programs, coaches } from "../lib/data";
 import type { Program } from "../lib/data";
 import Testimonials from "./Testimonials";
+import HolidayPromotions, { useHolidayStatus } from "./HolidayPromotions";
 import programStyles from "./Programs.module.css";
 import { programPath } from "../lib/program-pages";
 
@@ -294,9 +295,11 @@ function ImageCard({ src, label }: { src: string; label?: string }) {
 // ── Navigation ──
 function PromoBanner({
   visible,
+  saleActive,
   onNavigate,
 }: {
   visible: boolean;
+  saleActive: boolean;
   onNavigate: (id: string) => void;
 }) {
   if (!visible) return null;
@@ -344,7 +347,7 @@ function PromoBanner({
             whiteSpace: "nowrap",
           }}
         >
-          Friend free this week
+          Holiday Training
         </span>
         <span
           className="promo-banner-copy"
@@ -357,7 +360,7 @@ function PromoBanner({
             textOverflow: "ellipsis",
           }}
         >
-          {promo.body}
+          {saleActive ? promo.body : "Free winter break clinic December 29. Registration required."}
         </span>
       </div>
       <a
@@ -384,7 +387,7 @@ function PromoBanner({
         }}
       >
         <span className="promo-cta-full">{promo.ctaLabel}</span>
-        <span className="promo-cta-short" style={{ display: "none" }}>Book</span>
+        <span className="promo-cta-short" style={{ display: "none" }}>Details</span>
         <ArrowRight size={13} />
       </a>
       <style>{`
@@ -1940,19 +1943,9 @@ function StickyMobileCTA() {
 
 // ── Main App ──
 export default function AthleteLab() {
-  const promoEndsAt = Date.parse(promo.endsAt);
-  const [promoClock, setPromoClock] = useState(() => Date.now());
-  const promoVisible = promo.active && promoClock <= promoEndsAt;
-
-  useEffect(() => {
-    if (!promo.active) return;
-
-    const msUntilPromoEnds = promoEndsAt - Date.now() + 1000;
-    if (msUntilPromoEnds <= 0) return;
-
-    const timer = window.setTimeout(() => setPromoClock(Date.now()), msUntilPromoEnds);
-    return () => window.clearTimeout(timer);
-  }, [promoEndsAt]);
+  const holidayStatus = useHolidayStatus();
+  const saleActive = holidayStatus === "both";
+  const promoVisible = promo.active && holidayStatus !== "ended";
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -1965,8 +1958,9 @@ export default function AthleteLab() {
 
   return (
     <div style={{ background: brand.bg, minHeight: "100vh" }}>
-      <PromoBanner visible={promoVisible} onNavigate={scrollToSection} />
+      <PromoBanner visible={promoVisible} saleActive={saleActive} onNavigate={scrollToSection} />
       <Nav onNavigate={scrollToSection} promoVisible={promoVisible} />
+      {promoVisible && <HolidayPromotions saleActive={saleActive} />}
       <Hero onNavigate={scrollToSection} />
       <Programs />
       <AthleteDifference />

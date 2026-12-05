@@ -83,12 +83,12 @@ export type Program = {
 };
 
 export const promo: Promo = {
-  active: false,
-  title: "Bring a friend free this week",
-  body: "Book a summer training session and bring one friend free through July 5.",
-  ctaLabel: "Book Summer Training",
-  ctaTarget: "programs",
-  endsAt: "2026-07-05T23:59:59-04:00",
+  active: true,
+  title: "Holiday Training",
+  body: "Christmas sale ends Dec 25. Free winter break clinic Dec 29.",
+  ctaLabel: "View Holiday Details",
+  ctaTarget: "holiday-training",
+  endsAt: "2026-12-29T13:00:00-05:00",
 };
 
 export const programs: Program[] = [
@@ -158,6 +158,7 @@ export const programs: Program[] = [
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility",
     primaryCtaLabel: "Book a Drop-In ($25)",
     secondaryLinks: [
+      { label: "View Training Packages", href: "https://bookings.theathletelab.net/pricing-plans/list" },
       { label: "Book Using the Shared 5-Pack", href: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility" },
     ],
     color: "#3b82f6",
@@ -194,6 +195,7 @@ export const programs: Program[] = [
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",
     primaryCtaLabel: "Book Youth Sports Performance",
     secondaryLinks: [
+      { label: "View Training Packages", href: "https://bookings.theathletelab.net/pricing-plans/list" },
       {
         label: "Book Using the Shared 5-Pack",
         href: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",
