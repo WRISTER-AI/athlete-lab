@@ -1,5 +1,24 @@
 # The Athlete Lab maintenance
 
+## Spaces registration checks and shortcuts (2026-12-05)
+
+The owner reported that some parents could not register for regular classes or Mini Soccer in Spaces. The precise error and affected phone flow are still unknown; do not describe the native-app issue as fully resolved.
+
+Published four full-width buttons on Spaces Home, immediately below the holiday flyers:
+
+- Youth Performance (9–18): `https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in`
+- Speed & Agility (5–8): `https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility`
+- Mini Soccer Drop-In (3–5): `https://bookings.theathletelab.net/booking-calendar/mini-soccer-drop-in`
+- Mini Soccer: Call to Join: native phone action to the existing business number, +1 617-888-9854, for the owner's prorated-invoice enrollment process.
+
+The original header Book Now action is still the native **Book a service** action, and the existing Services and Schedule screens remain. Wix's overview displayed **Live** and all four new buttons after publication and leaving the editor. These web-calendar shortcuts provide an alternative registration route from Spaces; a physical phone's app-to-browser handoff has not been independently tested.
+
+Read-only service checks confirmed all seven visible regular/course/clinic services have online booking enabled. The shared booking policy does not impose an enabled early/late booking window and does not allow booking courses after they start. The Monday Mini Soccer public course page explicitly reports that the course has started and is unavailable to book. Preserve the approved late-enrollment arrangement: confirm the start date and issue a prorated invoice at $17.50 per remaining class; single drop-ins stay $25. No booking policy, service price, payment setting, calendar session or existing booking was changed.
+
+Public browser checks reached the registration forms for December 14 Youth Performance (5 PM; 6 PM also selectable), December 14 Intro (4 PM), and December 14/16 Mini Soccer drop-ins (10:30 AM). Selecting **Pay now** on Youth/Intro showed a $25 total; Mini Soccer showed $25 directly. The Youth/Intro form initially selected a package instead of a single drop-in, which may confuse customers but was not changed. No customer information, booking, waiver acceptance or payment was submitted. The main-domain Mini Soccer calendar route correctly redirected to the bookings subdomain. Holiday package totals and all three clinic times were verified separately in the section below.
+
+Unresolved verification limits: the native phone-app failure was not reproduced, and the exact parent error is still needed. An earlier December 7 calendar check showed a booking-closed message while December 14 was bookable; the environment and Wix backend presented inconsistent dates, so do not claim every upcoming session was verified or alter clocks/policies on that evidence alone. The public calendar and course page showed December 5 as today. No Next.js source or production deployment changed during this app-only repair.
+
 ## Christmas offers (2026-12-05)
 
 The homepage holiday section is in `app/components/HolidayPromotions.tsx` and its CSS module. Original owner-supplied flyers are in `public/promotions/`. It presents the Christmas package sale and December 29 clinic together above the existing homepage. Package links are also available on the two older programs. Regular schedules, prices, Mini Soccer, reviews and coach content are unchanged.
