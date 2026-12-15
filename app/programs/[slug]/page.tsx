@@ -6,6 +6,7 @@ import { assets, programs } from "../../lib/data";
 import { programPages, programPath } from "../../lib/program-pages";
 import { businessId, pageMetadata, siteUrl } from "../../lib/seo";
 import StructuredData from "../../components/StructuredData";
+import MiniSoccerTrial from "../../components/MiniSoccerTrial";
 import styles from "./program.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -75,6 +76,7 @@ export default async function ProgramPage({ params }: Props) {
         <div>
           <p className={styles.eyebrow}>Find your session</p>
           <h2 id="booking-title">Your next step starts here.</h2>
+          {program.id === "mini-soccer" && <MiniSoccerTrial />}
           <p className={styles.price}><strong>{program.price}</strong> {program.priceSub}</p>
           {program.priceAlt && <p className={styles.priceAlt}>or {program.priceAlt}</p>}
           <p>{program.priceNote}</p>

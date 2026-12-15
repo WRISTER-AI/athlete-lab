@@ -1,5 +1,11 @@
 # The Athlete Lab maintenance
 
+## Mini Soccer Christmas trial (December 2026)
+
+Share [the trial section](https://www.theathletelab.net/programs/mini-soccer#free-mini-soccer) or use the Mini Soccer card on the homepage. Both render `app/components/MiniSoccerTrial.tsx`. The dates and [Wix registration link](https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5) are in `app/lib/data.ts`. Each date disappears at 10:30 AM Eastern on December 21 and 23. After the second start the promotion disappears automatically.
+
+Wix manages the 20 trial spots per date separately from paid bookings. Check for duplicate names across both trial rosters to enforce one free visit per new athlete. The ordinary drop-in, course and prorated options are unchanged.
+
 ## Direct package purchases (2026-12-05)
 
 Owner preference: never send purchase buttons or promotions to the outdated Wix training-plan listing. The Christmas offer has two separate buttons: **Buy 5 Sessions — $90** and **Buy 10 Sessions — $175**. Both existing sale plans are associated with Intro to Speed & Agility and Sports Performance Training Drop In. The standard shared five-pack remains $100 and has its own direct purchase link.

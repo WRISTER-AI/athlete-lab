@@ -91,6 +91,19 @@ export const promo: Promo = {
   endsAt: "2026-12-29T13:00:00-05:00",
 };
 
+export const miniSoccerTrial = {
+  bookingUrl: "https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5",
+  flyer: "/promotions/mini-soccer-free-trial-2026.png",
+  dates: [
+    { label: "Mon, Dec 21", start: Date.parse("2026-12-21T10:30:00-05:00") },
+    { label: "Wed, Dec 23", start: Date.parse("2026-12-23T10:30:00-05:00") },
+  ],
+};
+
+export function upcomingMiniSoccerTrialDates(now: number) {
+  return miniSoccerTrial.dates.filter(({ start }) => now < start).map(({ label }) => label).join(" or ");
+}
+
 export const programs: Program[] = [
   {
     id: "mini-soccer",

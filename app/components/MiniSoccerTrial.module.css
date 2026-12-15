@@ -1,0 +1,42 @@
+.anchor { scroll-margin-top: 100px; }
+/* Leave room for the homepage's fixed holiday banner and navigation. */
+article .anchor { scroll-margin-top: 176px; }
+.trial {
+  display: grid;
+  gap: 13px;
+  margin-bottom: 22px;
+  padding: 16px;
+  color: #e1e9e4;
+  background: linear-gradient(140deg, #103222, #0b1611 78%);
+  border: 1px solid #369659;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.header > div { flex: 1 1 140px; }
+.label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: #86efac; letter-spacing: .06em; text-transform: uppercase; }
+.label svg, .register svg { flex-shrink: 0; }
+.title { display: block; margin: 5px 0; font: 800 23px/1.08 var(--font-outfit), sans-serif; letter-spacing: -.025em; color: white; text-wrap: balance; }
+.ages { font-size: 12px; }
+.flyer { width: 68px; text-align: center; font-size: 11px; color: #dcfce7; text-decoration: underline; text-underline-offset: 3px; }
+.flyer img { display: block; width: 100%; height: auto; margin-bottom: 4px; border-radius: 5px; }
+.when { display: grid; gap: 2px; padding-top: 11px; border-top: 1px solid #e1e9e42e; }
+.when strong { font-size: 16px; color: white; }
+.register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px;
+  border-radius: 7px;
+  background: #4ade80;
+  color: #04160b;
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+}
+.register:hover { background: #86efac; }
+.trial a:focus-visible { outline: 3px solid white; outline-offset: 4px; }

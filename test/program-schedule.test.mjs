@@ -18,7 +18,16 @@ function loadProgramData() {
   return cjsModule.exports;
 }
 
-const { coaches, promo, programs } = loadProgramData();
+const { coaches, promo, programs, miniSoccerTrial, upcomingMiniSoccerTrialDates } = loadProgramData();
+
+test("free Mini Soccer trial links to its own Wix service and expires at each Pembroke start time", () => {
+  assert.equal(miniSoccerTrial.bookingUrl, "https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5");
+  assert.notEqual(miniSoccerTrial.bookingUrl, programById("mini-soccer").bookingUrl);
+  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-21T15:29:59Z")), "Mon, Dec 21 or Wed, Dec 23");
+  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-21T15:30:00Z")), "Wed, Dec 23");
+  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-23T15:29:59Z")), "Wed, Dec 23");
+  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-23T15:30:00Z")), "");
+});
 
 function programById(id) {
   const program = programs.find((item) => item.id === id);

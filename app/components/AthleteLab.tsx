@@ -12,6 +12,7 @@ import { brand, assets, promo, programs, coaches } from "../lib/data";
 import type { Program } from "../lib/data";
 import Testimonials from "./Testimonials";
 import HolidayPromotions, { useHolidayStatus } from "./HolidayPromotions";
+import MiniSoccerTrial from "./MiniSoccerTrial";
 import programStyles from "./Programs.module.css";
 import { programPath } from "../lib/program-pages";
 
@@ -950,6 +951,7 @@ function ProgramCard({ program }: { program: Program }) {
           <ImageCard src={program.image} label={program.name} />
         )}
       </div>
+      {program.id === "mini-soccer" && <MiniSoccerTrial />}
       <div className={programStyles.schedule}>
         <p><Calendar size={15} /><span>{days}</span></p>
         {program.schedule.filter((session) => session.dateRange).map((session) => (
