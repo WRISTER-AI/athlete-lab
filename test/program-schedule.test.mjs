@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import ts from "typescript";
 
-function loadProgramData() {
-  const source = readFileSync(new URL("../app/lib/data.ts", import.meta.url), "utf8");
+function loadModule(path) {
+  const source = readFileSync(new URL(path, import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -18,7 +18,7 @@ function loadProgramData() {
   return cjsModule.exports;
 }
 
-const { coaches, programs } = loadProgramData();
+const { coaches, programs } = loadModule("../app/lib/data.ts");
 
 function programById(id) {
   const program = programs.find((item) => item.id === id);
@@ -96,6 +96,31 @@ test("regular booking pages no longer advertise the December 2026 sale, clinic o
   }
   assert.doesNotMatch(JSON.stringify(programs), /free-mini-soccer|free-winter-break-clinic|christmas-/i);
   assert.match(JSON.stringify(programs), /shared-5-pack/);
+});
+
+test("only the two training programs share direct five- and ten-pack checkouts", async () => {
+  const packs = [
+    { label: "Buy 5 Sessions ($100)", href: "/buy/shared-5-pack" },
+    { label: "Buy 10 Sessions ($200)", href: "/buy/shared-10-pack" },
+  ];
+  for (const id of ["speed-agility", "performance"]) {
+    const program = programById(id);
+    assert.equal(program.priceAlt, "$25 drop-in");
+    assert.deepEqual(program.secondaryLinks, [
+      ...packs,
+      { label: "Book with Your Pack", href: program.bookingUrl },
+    ]);
+  }
+  assert.doesNotMatch(JSON.stringify(programById("mini-soccer")), /shared-\d+-pack/);
+
+  const redirects = await loadModule("../next.config.ts").default.redirects();
+  const templates = ["88b024b4-6d68-4c25-8f65-df47d45a5c72", "7030a8bd-7ff9-499e-a1e0-6c59265ed1f7"];
+  for (const [index, pack] of packs.entries()) {
+    const route = redirects.find(({ source }) => source === pack.href);
+    assert.equal(route.permanent, false);
+    assert.equal(route.destination,
+      `https://www.wixapis.com/ecom/v1/checkout-templates/${templates[index]}/create-and-redirect-to-checkout?siteId=9cc93184-95fb-492d-9187-1d4ce30db037`);
+  }
 });
 
 test("public coach data only exposes Francis as the current coach contact", () => {

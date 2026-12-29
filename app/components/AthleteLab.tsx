@@ -860,8 +860,8 @@ function ProgramCard({ program }: { program: Program }) {
           <strong>{program.price}</strong>
           {program.priceSub && <span>{program.priceSub}</span>}
         </div>
-        {program.priceAlt ? <p>or {program.priceAlt}</p> : <p>{program.priceNote}</p>}
-        {program.id === "mini-soccer" && <p>{program.priceNote}</p>}
+        {program.priceAlt && <p>or {program.priceAlt}</p>}
+        <p>{program.priceNote}</p>
       </div>
       <div className={programStyles.actions}>
         <Button

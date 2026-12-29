@@ -1,5 +1,11 @@
 # The Athlete Lab maintenance
 
+## Regular training packages (2026-12-29)
+
+Intro to Speed & Agility and Youth Sports Performance share [5 sessions for $100](https://www.theathletelab.net/buy/shared-5-pack) and [10 sessions for $200](https://www.theathletelab.net/buy/shared-10-pack). The ten-pack is a one-time payment with ten visits total, no expiration and separate class reservations. Mini Soccer is excluded.
+
+Use the stable ten-pack link in Spaces and on the website. It points to Wix checkout template `7030a8bd-7ff9-499e-a1e0-6c59265ed1f7` for plan `816b93ed-8cc7-42c5-bc84-6d919fdbce0e`. Keep the monthly membership and seasonal plans separate. Check the plan name and price at checkout without completing a purchase.
+
 ## December promotions retired (2026-12-29)
 
 The homepage now starts with the usual hero. The sale banner, Christmas packs, winter clinic and Mini Soccer trial no longer appear on the homepage or program pages. The three original flyers are archived in `archive/promotions/2026-12/` outside the public site. The December entries below describe past promotions. Keep the regular class, drop-in, enrollment and shared five-pack links intact. Removing ads does not cancel Wix plans, sessions, bookings or previously purchased credits.

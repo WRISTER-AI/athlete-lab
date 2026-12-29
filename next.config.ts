@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
       ["/buy/christmas-5-sessions", "7e0a4116-d536-4af0-b754-1f17e353a482"],
       ["/buy/christmas-10-sessions", "1bcf505e-b08e-4724-b84d-82ccd820eb04"],
       ["/buy/shared-5-pack", "88b024b4-6d68-4c25-8f65-df47d45a5c72"],
+      ["/buy/shared-10-pack", "7030a8bd-7ff9-499e-a1e0-6c59265ed1f7"],
     ].map(([source, templateId]) => ({
       source,
       destination: `https://www.wixapis.com/ecom/v1/checkout-templates/${templateId}/create-and-redirect-to-checkout?siteId=9cc93184-95fb-492d-9187-1d4ce30db037`,

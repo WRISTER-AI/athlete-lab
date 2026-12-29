@@ -40,7 +40,7 @@ export const programPages = [
     ],
     faqs: [
       { question: "Is this a soccer class?", answer: "No. Intro to Speed & Agility develops movement skills for all sports. It is separate from our Mini Soccer program." },
-      { question: "Can we try one class?", answer: "Yes. Choose a $25 drop-in, or use the $100 shared five-session package. Check the booking calendar for available spots." },
+      { question: "Can we try one class?", answer: "Yes. Book a $25 drop-in on the calendar. If you want to come back, you can buy 5 sessions for $100 or 10 for $200." },
       { question: "What happens when my athlete is ready for the next age group?", answer: "Youth Sports Performance is for ages 9–18 and combines speed, agility, strength and conditioning. Talk with Francis about the right fit for your athlete." },
     ],
   },
@@ -61,7 +61,7 @@ export const programPages = [
     faqs: [
       { question: "Is the training for my sport?", answer: "Yes. We train athletes in basketball, football, hockey, lacrosse, baseball, softball, soccer and more. Speed, strength, agility and conditioning support athletes across sports; this is not a soccer skills class." },
       { question: "Is the evening class two hours?", answer: "No. There are two separate one-hour classes: 5–6 PM and 6–7 PM. Choose one class when you book." },
-      { question: "Can we try a session before buying a package?", answer: "Yes. Book a $25 drop-in. The $100 shared five-session package is also available through the booking calendar." },
+      { question: "Can we try a session before buying a package?", answer: "Yes. Book a $25 drop-in on the calendar. If you want to come back, you can buy 5 sessions for $100 or 10 for $200." },
     ],
   },
 ] as const;

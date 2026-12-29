@@ -74,6 +74,18 @@ export type Program = {
   featured: boolean;
 };
 
+const trainingPrices = {
+  price: "$20",
+  priceSub: "per class with either pack",
+  priceAlt: "$25 drop-in",
+  priceNote: "Use either pack for Intro to Speed & Agility or Youth Sports Performance. Reserve each class separately.",
+};
+
+const trainingPacks: ProgramLink[] = [
+  { label: "Buy 5 Sessions ($100)", href: "/buy/shared-5-pack" },
+  { label: "Buy 10 Sessions ($200)", href: "/buy/shared-10-pack" },
+];
+
 export const programs: Program[] = [
   {
     id: "mini-soccer",
@@ -123,10 +135,7 @@ export const programs: Program[] = [
     tagline: "Build the athletic foundation",
     description:
       "Designed for developing athletes ready to learn how to move fast, change direction, and build coordination. Sessions focus on acceleration, footwork, reaction drills, and body control that translate to every sport.",
-    price: "$100",
-    priceSub: "5-session pack",
-    priceAlt: "$25 per session drop-in",
-    priceNote: "Shared 5-session pack or $25 per session",
+    ...trainingPrices,
     schedule: [
       {
         day: "Monday-Thursday",
@@ -141,8 +150,8 @@ export const programs: Program[] = [
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility",
     primaryCtaLabel: "Book a Drop-In ($25)",
     secondaryLinks: [
-      { label: "Buy the Shared 5-Pack ($100)", href: "/buy/shared-5-pack" },
-      { label: "Book Using the Shared 5-Pack", href: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility" },
+      ...trainingPacks,
+      { label: "Book with Your Pack", href: "https://bookings.theathletelab.net/booking-calendar/intro-to-speed-agility" },
     ],
     color: "#3b82f6",
     featured: true,
@@ -154,10 +163,7 @@ export const programs: Program[] = [
     tagline: "Build strength, speed, and game-ready conditioning",
     description:
       "Purpose-driven strength and conditioning for competitive youth athletes. Sessions are structured around speed, strength, and conditioning pillars to develop explosiveness, durability, and mental toughness.",
-    price: "$100",
-    priceSub: "5-session pack",
-    priceAlt: "$25 drop-in",
-    priceNote: "Shared 5-session pack $100 / Drop-in $25",
+    ...trainingPrices,
     schedule: [
       {
         day: "Monday-Thursday",
@@ -176,11 +182,11 @@ export const programs: Program[] = [
     image: assets.perfTrainingImg,
     video: assets.mainVideo,
     bookingUrl: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",
-    primaryCtaLabel: "Book Youth Sports Performance",
+    primaryCtaLabel: "Book a Drop-In ($25)",
     secondaryLinks: [
-      { label: "Buy the Shared 5-Pack ($100)", href: "/buy/shared-5-pack" },
+      ...trainingPacks,
       {
-        label: "Book Using the Shared 5-Pack",
+        label: "Book with Your Pack",
         href: "https://bookings.theathletelab.net/booking-calendar/sports-performance-training-drop-in",
       },
     ],
