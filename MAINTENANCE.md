@@ -1,5 +1,9 @@
 # The Athlete Lab maintenance
 
+## December promotions retired (2026-12-29)
+
+The homepage now starts with the usual hero. The sale banner, Christmas packs, winter clinic and Mini Soccer trial no longer appear on the homepage or program pages. The three original flyers are archived in `archive/promotions/2026-12/` outside the public site. The December entries below describe past promotions. Keep the regular class, drop-in, enrollment and shared five-pack links intact. Removing ads does not cancel Wix plans, sessions, bookings or previously purchased credits.
+
 ## Mini Soccer Christmas trial (December 2026)
 
 Share [the trial section](https://www.theathletelab.net/programs/mini-soccer#free-mini-soccer) or use the Mini Soccer card on the homepage. Both render `app/components/MiniSoccerTrial.tsx`. The dates and [Wix registration link](https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5) are in `app/lib/data.ts`. Each date disappears at 10:30 AM Eastern on December 21 and 23. After the second start the promotion disappears automatically.

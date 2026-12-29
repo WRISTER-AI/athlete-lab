@@ -50,14 +50,6 @@ export type ScheduleEntry = {
   dateRange?: string;
 };
 export type ProgramLink = { label: string; href: string };
-export type Promo = {
-  active: boolean;
-  title: string;
-  body: string;
-  ctaLabel: string;
-  ctaTarget: string;
-  endsAt: string;
-};
 export type Program = {
   id: string;
   ageGroup: string;
@@ -81,28 +73,6 @@ export type Program = {
   color: string;
   featured: boolean;
 };
-
-export const promo: Promo = {
-  active: true,
-  title: "Holiday Training",
-  body: "Christmas sale ends Dec 25. Free winter break clinic Dec 29.",
-  ctaLabel: "View Holiday Details",
-  ctaTarget: "holiday-training",
-  endsAt: "2026-12-29T13:00:00-05:00",
-};
-
-export const miniSoccerTrial = {
-  bookingUrl: "https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5",
-  flyer: "/promotions/mini-soccer-free-trial-2026.png",
-  dates: [
-    { label: "Mon, Dec 21", start: Date.parse("2026-12-21T10:30:00-05:00") },
-    { label: "Wed, Dec 23", start: Date.parse("2026-12-23T10:30:00-05:00") },
-  ],
-};
-
-export function upcomingMiniSoccerTrialDates(now: number) {
-  return miniSoccerTrial.dates.filter(({ start }) => now < start).map(({ label }) => label).join(" or ");
-}
 
 export const programs: Program[] = [
   {

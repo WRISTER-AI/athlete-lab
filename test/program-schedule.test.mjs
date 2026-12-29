@@ -18,16 +18,7 @@ function loadProgramData() {
   return cjsModule.exports;
 }
 
-const { coaches, promo, programs, miniSoccerTrial, upcomingMiniSoccerTrialDates } = loadProgramData();
-
-test("free Mini Soccer trial links to its own Wix service and expires at each Pembroke start time", () => {
-  assert.equal(miniSoccerTrial.bookingUrl, "https://bookings.theathletelab.net/service-page/free-mini-soccer-trial-ages-3-5");
-  assert.notEqual(miniSoccerTrial.bookingUrl, programById("mini-soccer").bookingUrl);
-  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-21T15:29:59Z")), "Mon, Dec 21 or Wed, Dec 23");
-  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-21T15:30:00Z")), "Wed, Dec 23");
-  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-23T15:29:59Z")), "Wed, Dec 23");
-  assert.equal(upcomingMiniSoccerTrialDates(Date.parse("2026-12-23T15:30:00Z")), "");
-});
+const { coaches, programs } = loadProgramData();
 
 function programById(id) {
   const program = programs.find((item) => item.id === id);
@@ -97,12 +88,14 @@ test("removed public schedule slots and programs are not exposed", () => {
   assert.doesNotMatch(allProgramText, /High School|College/i);
 });
 
-test("holiday promotion replaces the expired summer offer", () => {
-  assert.equal(promo.active, true);
-  assert.equal(promo.title, "Holiday Training");
-  assert.equal(promo.ctaTarget, "holiday-training");
-  assert.equal(promo.endsAt, "2026-12-29T13:00:00-05:00");
-  assert.doesNotMatch(JSON.stringify(promo), /summer|this week/i);
+test("regular booking pages no longer advertise the December 2026 sale, clinic or trial", () => {
+  const pages = ["../app/components/AthleteLab.tsx", "../app/programs/[slug]/page.tsx"];
+  for (const path of pages) {
+    const source = readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.doesNotMatch(source, /HolidayPromotions|MiniSoccerTrial|holiday-training|free-mini-soccer|free-winter-break-clinic|christmas-/i);
+  }
+  assert.doesNotMatch(JSON.stringify(programs), /free-mini-soccer|free-winter-break-clinic|christmas-/i);
+  assert.match(JSON.stringify(programs), /shared-5-pack/);
 });
 
 test("public coach data only exposes Francis as the current coach contact", () => {

@@ -8,11 +8,9 @@ import {
   Calendar, ArrowRight,
   CheckCircle, Smartphone,
 } from "lucide-react";
-import { brand, assets, promo, programs, coaches } from "../lib/data";
+import { brand, assets, programs, coaches } from "../lib/data";
 import type { Program } from "../lib/data";
 import Testimonials from "./Testimonials";
-import HolidayPromotions, { useHolidayStatus } from "./HolidayPromotions";
-import MiniSoccerTrial from "./MiniSoccerTrial";
 import programStyles from "./Programs.module.css";
 import { programPath } from "../lib/program-pages";
 
@@ -294,118 +292,7 @@ function ImageCard({ src, label }: { src: string; label?: string }) {
 }
 
 // ── Navigation ──
-function PromoBanner({
-  visible,
-  saleActive,
-  onNavigate,
-}: {
-  visible: boolean;
-  saleActive: boolean;
-  onNavigate: (id: string) => void;
-}) {
-  if (!visible) return null;
-
-  return (
-    <div
-      className="promo-banner"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 120,
-        minHeight: 46,
-        background: "linear-gradient(90deg, #dc2626, #f97316)",
-        color: "#fff",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 16,
-        padding: "9px clamp(16px, 4vw, 48px)",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.28)",
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "baseline",
-          gap: 10,
-          minWidth: 0,
-          overflow: "hidden",
-        }}
-      >
-        <span className="promo-title-desktop" style={{ fontSize: 13, fontWeight: 900, letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
-          {promo.title}
-        </span>
-        <span
-          className="promo-title-mobile"
-          style={{
-            display: "none",
-            fontSize: 12,
-            fontWeight: 900,
-            letterSpacing: "0.04em",
-            textTransform: "uppercase",
-            whiteSpace: "nowrap",
-          }}
-        >
-          Holiday Training
-        </span>
-        <span
-          className="promo-banner-copy"
-          style={{
-            fontSize: 13,
-            fontWeight: 600,
-            color: "rgba(255,255,255,0.86)",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-          }}
-        >
-          {saleActive ? promo.body : "Free winter break clinic December 29. Registration required."}
-        </span>
-      </div>
-      <a
-        href={`#${promo.ctaTarget}`}
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate(promo.ctaTarget);
-        }}
-        style={{
-          flex: "0 0 auto",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          height: 28,
-          padding: "0 12px",
-          borderRadius: 6,
-          background: "#fff",
-          color: brand.red,
-          fontSize: 11,
-          fontWeight: 900,
-          letterSpacing: "0.04em",
-          textTransform: "uppercase",
-          textDecoration: "none",
-        }}
-      >
-        <span className="promo-cta-full">{promo.ctaLabel}</span>
-        <span className="promo-cta-short" style={{ display: "none" }}>Details</span>
-        <ArrowRight size={13} />
-      </a>
-      <style>{`
-        @media (max-width: 720px) {
-          .promo-banner { justify-content: space-between !important; gap: 10px !important; }
-          .promo-title-desktop { display: none !important; }
-          .promo-title-mobile { display: inline !important; }
-          .promo-banner-copy { display: none !important; }
-          .promo-cta-full { display: none !important; }
-          .promo-cta-short { display: inline !important; }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-function Nav({ onNavigate, promoVisible }: { onNavigate: (id: string) => void; promoVisible: boolean }) {
+function Nav({ onNavigate }: { onNavigate: (id: string) => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -432,7 +319,7 @@ function Nav({ onNavigate, promoVisible }: { onNavigate: (id: string) => void; p
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         style={{
           position: "fixed",
-          top: promoVisible ? 46 : 0,
+          top: 0,
           left: 0,
           right: 0,
           zIndex: 100,
@@ -951,7 +838,6 @@ function ProgramCard({ program }: { program: Program }) {
           <ImageCard src={program.image} label={program.name} />
         )}
       </div>
-      {program.id === "mini-soccer" && <MiniSoccerTrial />}
       <div className={programStyles.schedule}>
         <p><Calendar size={15} /><span>{days}</span></p>
         {program.schedule.filter((session) => session.dateRange).map((session) => (
@@ -1945,24 +1831,17 @@ function StickyMobileCTA() {
 
 // ── Main App ──
 export default function AthleteLab() {
-  const holidayStatus = useHolidayStatus();
-  const saleActive = holidayStatus === "both";
-  const promoVisible = promo.active && holidayStatus !== "ended";
-
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const offset = promoVisible ? 136 : 80;
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top, behavior: "smooth" });
     }
   };
 
   return (
     <div style={{ background: brand.bg, minHeight: "100vh" }}>
-      <PromoBanner visible={promoVisible} saleActive={saleActive} onNavigate={scrollToSection} />
-      <Nav onNavigate={scrollToSection} promoVisible={promoVisible} />
-      {promoVisible && <HolidayPromotions saleActive={saleActive} />}
+      <Nav onNavigate={scrollToSection} />
       <Hero onNavigate={scrollToSection} />
       <Programs />
       <AthleteDifference />
